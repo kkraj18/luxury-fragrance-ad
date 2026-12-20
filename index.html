@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>AURELIA — No. 07 Obsidian | 3D Ad</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="hud">
+      <header class="brand">
+        <span class="eyebrow">AURELIA PARIS · 3D FILM</span>
+        <h1>No. 07 Obsidian</h1>
+        <p class="tagline">Smoked Oud · Warm Amber · Bergamot</p>
+      </header>
+
+      <div class="top-actions">
+        <button id="spray-btn" class="pill-btn" type="button">Spray Mist</button>
+        <button id="reset-btn" class="pill-btn" type="button">Reset View</button>
+        <button id="cta-btn" class="pill-btn cta" type="button">Reserve Edition</button>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="presets-group" aria-label="Camera presets">
+          <button class="cam-btn active" data-cam="hero" type="button">Hero</button>
+          <button class="cam-btn" data-cam="macro" type="button">Macro</button>
+          <button class="cam-btn" data-cam="top" type="button">Overhead</button>
+          <button class="cam-btn" data-cam="back" type="button">Silhouette</button>
+        </div>
+
+        <div class="moods-group" aria-label="Edition mood">
+          <button class="mood-dot active" data-mood="obsidian" title="Obsidian Gold" style="--c:#d4a853"></button>
+          <button class="mood-dot" data-mood="midnight" title="Midnight Silver" style="--c:#8bb8e8"></button>
+          <button class="mood-dot" data-mood="rose" title="Rose Amber" style="--c:#d88b8b"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- In-page Reserve Modal -->
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <button id="modal-close" class="modal-close" type="button">&times;</button>
+        <span class="eyebrow">LIMITED EDITION · 100 ML</span>
+        <h2>Aurelia No. 07 Obsidian</h2>
+        <p>Hand-finished smoked crystal flacon with brushed brass atomizer. Rich notes of smoked oud, warm amber, and Calabrian bergamot.</p>
+        <div class="modal-price">$240 · Complimentary Shipping</div>
+        <button id="modal-confirm" class="pill-btn cta full" type="button">Add to Bag</button>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

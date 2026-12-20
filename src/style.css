@@ -1,0 +1,250 @@
+﻿* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body,
+canvas {
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+body {
+  overflow: hidden;
+  background: #070709;
+  color: #f5f2eb;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+canvas {
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.brand {
+  max-width: 300px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #d4a853;
+  margin-bottom: 6px;
+}
+
+.brand h1 {
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+.tagline {
+  font-size: 12px;
+  color: rgba(245, 242, 235, 0.6);
+  margin-top: 6px;
+  letter-spacing: 0.04em;
+}
+
+.top-actions {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.pill-btn {
+  cursor: pointer;
+  background: rgba(16, 16, 20, 0.72);
+  backdrop-filter: blur(10px);
+  color: #f5f2eb;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: all 0.2s ease;
+}
+
+.pill-btn:hover {
+  border-color: rgba(212, 168, 83, 0.7);
+}
+
+.pill-btn.cta {
+  background: #d4a853;
+  color: #0b0b0e;
+  border-color: #d4a853;
+}
+
+.pill-btn.cta:hover {
+  background: #e6bf70;
+}
+
+.pill-btn.full {
+  width: 100%;
+  padding: 12px;
+  font-size: 13px;
+}
+
+.bottom-bar {
+  pointer-events: auto;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(12, 12, 16, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+.presets-group {
+  display: flex;
+  gap: 4px;
+}
+
+.cam-btn {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: rgba(245, 242, 235, 0.65);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.cam-btn.active,
+.cam-btn:hover {
+  background: rgba(212, 168, 83, 0.2);
+  color: #f5f2eb;
+}
+
+.moods-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mood-dot {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.mood-dot.active {
+  transform: scale(1.2);
+  border-color: #fff;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 30;
+  padding: 20px;
+}
+
+.modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  background: #121216;
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  border-radius: 18px;
+  padding: 26px;
+  color: #f5f2eb;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: rgba(245, 242, 235, 0.6);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.modal-card h2 {
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.modal-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(245, 242, 235, 0.7);
+  margin-bottom: 18px;
+}
+
+.modal-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #d4a853;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+  #hud {
+    padding: 14px;
+  }
+  .brand h1 {
+    font-size: 22px;
+  }
+  .top-actions {
+    top: 14px;
+    right: 14px;
+  }
+  .pill-btn {
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+  .bottom-bar {
+    gap: 8px;
+    padding: 5px 8px;
+  }
+  .cam-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+}
