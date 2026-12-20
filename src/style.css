@@ -227,24 +227,73 @@ canvas {
 @media (max-width: 640px) {
   #hud {
     padding: 14px;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .brand {
+    max-width: 100%;
   }
   .brand h1 {
     font-size: 22px;
   }
+  .tagline {
+    font-size: 11px;
+    margin-top: 3px;
+  }
   .top-actions {
-    top: 14px;
-    right: 14px;
+    position: static;
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .pill-btn {
-    padding: 7px 12px;
+    padding: 6px 11px;
     font-size: 11px;
   }
   .bottom-bar {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
     gap: 8px;
     padding: 5px 8px;
   }
   .cam-btn {
     padding: 5px 8px;
     font-size: 11px;
+  }
+}
+
+
+/* Larger touch targets for fragrance mood dots on mobile */
+@media (max-width: 640px) {
+  .bottom-bar {
+    width: calc(100vw - 24px);
+    max-width: 420px;
+    justify-content: space-between;
+    padding: 8px 12px;
+    gap: 10px;
+  }
+  .presets-group {
+    gap: 2px;
+  }
+  .cam-btn {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+  .moods-group {
+    gap: 12px;
+    padding-left: 12px;
+  }
+  .mood-dot {
+    width: 24px;
+    height: 24px;
+    position: relative;
+    touch-action: manipulation;
+  }
+  /* Expanded invisible hit area (40px x 40px) around each dot */
+  .mood-dot::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
   }
 }
